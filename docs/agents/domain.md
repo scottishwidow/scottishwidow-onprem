@@ -29,7 +29,7 @@ Multi-context repo (presence of `GLOSSARY-MAP.md` at the root). This repo uses t
 /
 ├── GLOSSARY-MAP.md
 ├── docs/adr/                          ← system-wide decisions
-├── common/
+├── baseline/
 │   ├── GLOSSARY.md
 │   └── docs/adr/                      ← context-specific decisions
 └── nextcloud/

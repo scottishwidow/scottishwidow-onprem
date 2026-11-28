@@ -2,9 +2,10 @@
 
 ## Contexts
 
-- [Common](./common/GLOSSARY.md): shared Ansible configuration for all on-prem hosts
-- [Nextcloud](./nextcloud/GLOSSARY.md): deployment and operation of the Nextcloud service
+- [Baseline](./baseline/GLOSSARY.md): configuration that every Host gets
+- [Nextcloud](./nextcloud/GLOSSARY.md): deployment and operation of the Nextcloud Service
 
 ## Relationships
 
-- **Nextcloud -> Common**: Nextcloud uses the shared host configuration from Common
+- **Nextcloud -> Baseline**: Nextcloud runs on Hosts that have the Baseline applied
+- **Baseline -> any Service**: none. Baseline never depends on a Service
