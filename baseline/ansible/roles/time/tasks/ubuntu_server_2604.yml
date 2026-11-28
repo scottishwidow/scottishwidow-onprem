@@ -1,12 +1,4 @@
 ---
-- name: Write the timezone name
-  ansible.builtin.copy:
-    content: "{{ time_timezone }}\n"
-    dest: /etc/timezone
-    owner: root
-    group: root
-    mode: "0644"
-
 - name: Install chrony
   ansible.builtin.apt:
     name: chrony
