@@ -1,0 +1,7 @@
+---
+admin_user_name: scottishwidow
+admin_user_ssh_public_key_path: "{{ lookup('ansible.builtin.env', 'HOME') }}/.ssh/homelab.pub"
+lan_ipv4_cidr: 192.168.0.0/24
+
+ansible_user: "{{ admin_user_name }}"
+ansible_ssh_private_key_file: "{{ admin_user_ssh_public_key_path | regex_replace('\\.pub$', '') }}"

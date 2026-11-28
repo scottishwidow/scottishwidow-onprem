@@ -1,0 +1,25 @@
+{{ ansible_managed | comment }}
+
+flush ruleset
+
+table inet filter {
+    chain input {
+        type filter hook input priority filter; policy drop;
+        ct state established,related accept
+        ct state invalid drop
+        iif "lo" accept
+        meta l4proto { icmp, ipv6-icmp } accept
+        ip saddr {{ lan_ipv4_cidr }} tcp dport {{ firewall_ssh_port }} accept
+    }
+
+    chain forward {
+        type filter hook forward priority filter; policy drop;
+    }
+
+    chain output {
+        type filter hook output priority filter; policy accept;
+    }
+}
+
+# Service rule files add to the chains above, for example: add rule inet filter input tcp dport 443 accept
+include "/etc/nftables.d/*.nft"

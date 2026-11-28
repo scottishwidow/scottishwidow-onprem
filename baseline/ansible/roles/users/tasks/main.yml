@@ -1,0 +1,31 @@
+---
+- name: Make sure the Admin User exists
+  ansible.builtin.user:
+    name: "{{ admin_user_name }}"
+    state: present
+  register: users_admin_user
+
+- name: Create the SSH directory of the Admin User
+  ansible.builtin.file:
+    path: "{{ users_admin_user.home }}/.ssh"
+    state: directory
+    owner: "{{ admin_user_name }}"
+    group: "{{ admin_user_name }}"
+    mode: "0700"
+
+- name: Write the authorized keys of the Admin User
+  ansible.builtin.copy:
+    content: "{{ lookup('ansible.builtin.file', admin_user_ssh_public_key_path) }}\n"
+    dest: "{{ users_admin_user.home }}/.ssh/authorized_keys"
+    owner: "{{ admin_user_name }}"
+    group: "{{ admin_user_name }}"
+    mode: "0600"
+
+- name: Give the Admin User passwordless sudo
+  ansible.builtin.template:
+    src: sudoers.j2
+    dest: /etc/sudoers.d/admin-user
+    owner: root
+    group: root
+    mode: "0440"
+    validate: visudo -cf %s

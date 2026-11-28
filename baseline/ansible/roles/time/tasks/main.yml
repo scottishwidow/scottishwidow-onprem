@@ -1,0 +1,10 @@
+---
+- name: Set the timezone
+  ansible.builtin.file:
+    src: "/usr/share/zoneinfo/{{ time_timezone }}"
+    dest: /etc/localtime
+    state: link
+    force: true
+
+- name: Configure time synchronization for the Platform
+  ansible.builtin.include_tasks: "{{ platform }}.yml"

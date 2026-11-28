@@ -1,0 +1,8 @@
+---
+packages_base:
+  - ca-certificates
+  - curl
+  - git
+  - htop
+  - vim
+packages_extra: []

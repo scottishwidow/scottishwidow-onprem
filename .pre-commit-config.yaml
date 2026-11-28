@@ -29,3 +29,12 @@ repos:
     hooks:
       - id: markdownlint-cli2
         language_version: 26.13.1
+
+  - repo: local
+    hooks:
+      - id: ansible-lint
+        name: ansible-lint
+        entry: uv run --locked ansible-lint
+        language: system
+        pass_filenames: false
+        files: \.(ya?ml|j2|cfg)$|^\.ansible-lint$

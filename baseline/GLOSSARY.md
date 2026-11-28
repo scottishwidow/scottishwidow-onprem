@@ -16,6 +16,10 @@ _Avoid_: Common, base, bootstrap
 One application that runs on one or more Hosts, with its own context directory.
 _Avoid_: App, workload, stack
 
+**Admin User**:
+The one human operator account on a Host. It logs in with an SSH key and has full sudo access. Automation connects as this account too.
+_Avoid_: Root, ansible user, service account
+
 **Platform**:
 The operating system family and release that a Host runs, for example Ubuntu Server 26.04 LTS. Each Host has exactly one Platform.
 _Avoid_: Distro, flavour, OS image
