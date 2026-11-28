@@ -1,0 +1,9 @@
+---
+platform: ubuntu_server_2604
+hardware:
+  model: HP Compaq Elite 8300 USDT
+  cpu: Intel Core i5
+  memory_gb: 16
+  storage:
+    - type: sata_ssd
+      size_gb: 256

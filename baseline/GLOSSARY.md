@@ -1,0 +1,21 @@
+# Baseline
+
+Configuration that every Host gets, independent of the Services it runs.
+
+## Language
+
+**Host**:
+One physical or virtual machine with a general-purpose operating system that this repository manages.
+_Avoid_: Node, server, box
+
+**Baseline**:
+The configuration that every Host gets: initial setup, packages, and hardening. Part of it applies to every Host and part of it is specific to a Platform.
+_Avoid_: Common, base, bootstrap
+
+**Service**:
+One application that runs on one or more Hosts, with its own context directory.
+_Avoid_: App, workload, stack
+
+**Platform**:
+The operating system family and release that a Host runs, for example Ubuntu Server 26.04 LTS. Each Host has exactly one Platform.
+_Avoid_: Distro, flavour, OS image

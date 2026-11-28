@@ -4,7 +4,22 @@ This file defines how coding agents should operate in this repository.
 
 ## What the project is
 
-> **Template note:** Write a short project description here. Delete this note.
+A homelab repository. It holds the configuration for everything that runs at home. It is not specific to one Service.
+
+- **Baseline** (`baseline/`): configuration that every Host gets: initial setup, packages, and hardening. Part of it is specific to a Platform.
+- **Services** (one directory each, for example `nextcloud/`): configuration for one application. A Service depends on Baseline. Baseline never depends on a Service.
+- **Inventory** (`inventory/`): the Hosts, their Platform, and their hardware. Read it for current Host facts. Do not copy those facts into other files.
+
+Use the terms in `GLOSSARY-MAP.md` and the glossaries it points to.
+
+## Ansible
+
+**An agent must:**
+
+- **Use Ansible** for all Host and Service configuration.
+- **Not assume a container runtime.** Each Service selects its runtime and records it in its own context.
+- **Run only read-only commands against a real Host** without approval, for example `ansible-inventory`, `ansible-playbook --check --diff`, and fact gathering.
+- **Get explicit user approval** before a playbook run without `--check`, or any other command that changes a Host.
 
 ## User Interaction & Documentation Standards
 
@@ -56,4 +71,4 @@ The repo uses the five default triage labels: `needs-triage`, `needs-info`, `rea
 
 ### Domain docs
 
-Multi-context: `GLOSSARY-MAP.md` at the repo root points to one `GLOSSARY.md` per context (`common/`, `nextcloud/`). See `docs/agents/domain.md`.
+Multi-context: `GLOSSARY-MAP.md` at the repo root points to one `GLOSSARY.md` per context (`baseline/`, `nextcloud/`). See `docs/agents/domain.md`.
