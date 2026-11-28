@@ -1,0 +1,4 @@
+{{ ansible_managed | comment }}
+{% for key, value in (sysctl_base | combine(sysctl_extra)) | dictsort %}
+{{ key }} = {{ value }}
+{% endfor %}

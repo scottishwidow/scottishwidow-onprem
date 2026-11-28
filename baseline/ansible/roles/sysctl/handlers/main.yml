@@ -1,0 +1,6 @@
+---
+# systemd-sysctl applies the interface globs, also to interfaces that appear later.
+- name: Apply sysctl settings
+  ansible.builtin.service:
+    name: systemd-sysctl
+    state: restarted

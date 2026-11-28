@@ -13,6 +13,7 @@
   roles:
     - packages
     - time
+    - sysctl
     - users
     - ssh
     - firewall
