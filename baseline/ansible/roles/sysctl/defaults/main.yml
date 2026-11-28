@@ -8,6 +8,9 @@ sysctl_base:
   fs.protected_fifos: 2
   fs.protected_regular: 2
   fs.suid_dumpable: 0
+  # A glob skips keys that another file sets explicitly, and the Platform sets these two.
+  net.ipv4.conf.all.rp_filter: 1
+  net.ipv4.conf.default.rp_filter: 1
   net.ipv4.conf.*.rp_filter: 1
   net.ipv4.conf.*.accept_redirects: 0
   net.ipv4.conf.*.secure_redirects: 0
