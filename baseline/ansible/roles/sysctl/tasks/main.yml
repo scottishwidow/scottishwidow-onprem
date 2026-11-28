@@ -1,0 +1,10 @@
+---
+- name: Harden kernel and network parameters
+  ansible.builtin.template:
+    src: baseline.conf.j2
+    # The highest file name wins, so this file must sort after the Platform defaults.
+    dest: /etc/sysctl.d/90-baseline.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Apply sysctl settings
