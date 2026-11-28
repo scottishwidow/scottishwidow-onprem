@@ -1,0 +1,14 @@
+---
+- name: Load the Platform variables
+  ansible.builtin.include_vars: "{{ platform }}.yml"
+
+- name: Harden sshd
+  ansible.builtin.template:
+    src: baseline.conf.j2
+    # sshd keeps the first value it reads, so this file must sort before other drop-ins.
+    dest: /etc/ssh/sshd_config.d/00-baseline.conf
+    owner: root
+    group: root
+    mode: "0644"
+    validate: sshd -t -f %s
+  notify: Reload sshd

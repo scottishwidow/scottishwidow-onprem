@@ -1,0 +1,10 @@
+---
+- name: Install nftables
+  ansible.builtin.apt:
+    name: nftables
+    state: present
+
+- name: Remove ufw so that only one tool manages the firewall
+  ansible.builtin.apt:
+    name: ufw
+    state: absent

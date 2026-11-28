@@ -1,0 +1,19 @@
+---
+- name: Apply the Baseline
+  hosts: all
+  pre_tasks:
+    - name: Make sure the Host has a supported Platform
+      ansible.builtin.assert:
+        that: platform | default('') in baseline_supported_platforms
+        fail_msg: "Host {{ inventory_hostname }} is not in a supported Platform group."
+        quiet: true
+      vars:
+        baseline_supported_platforms:
+          - ubuntu_server_2604
+  roles:
+    - packages
+    - time
+    - users
+    - ssh
+    - firewall
+    - updates

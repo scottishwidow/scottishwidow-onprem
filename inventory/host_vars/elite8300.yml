@@ -1,5 +1,4 @@
 ---
-platform: ubuntu_server_2604
 hardware:
   model: HP Compaq Elite 8300 USDT
   cpu: Intel Core i5
