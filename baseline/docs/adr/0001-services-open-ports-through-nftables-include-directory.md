@@ -6,3 +6,4 @@ Baseline owns the main nftables ruleset and includes every file in `/etc/nftable
 
 - Every Service depends on this include directory. If Baseline changes the directory or the chain names that rule files use, every Service must change too.
 - A Service rule file must be valid on its own. An invalid file stops the full ruleset from loading.
+- A Service rule file can also define its own table, for example for NAT. Baseline flushes the full ruleset and then loads the include directory, so the Service table is created again on each load.
