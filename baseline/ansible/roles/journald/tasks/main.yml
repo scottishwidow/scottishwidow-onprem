@@ -1,0 +1,18 @@
+---
+- name: Create the journald drop-in directory
+  ansible.builtin.file:
+    path: /etc/systemd/journald.conf.d
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Limit the disk space of the journal
+  ansible.builtin.template:
+    src: baseline.conf.j2
+    # The highest file name wins, so this file must sort after the Platform defaults.
+    dest: /etc/systemd/journald.conf.d/90-baseline.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart journald
