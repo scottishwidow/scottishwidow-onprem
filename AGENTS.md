@@ -15,6 +15,7 @@ A homelab repository. It holds the configuration for everything that runs at hom
 **An agent must:**
 
 - **Use Ansible** for all Host and Service configuration.
+- **Read `CODING_STANDARDS.md` and obey its rules** before you write or change Ansible code, a Service README, or an ADR.
 - **Not assume a container runtime.** Each Service selects its runtime and records it in its own context.
 - **Run only read-only commands against a real Host** without approval, for example `ansible-inventory`, `ansible-playbook --check --diff`, and fact gathering.
 - **Get explicit user approval** before a playbook run without `--check`, or any other command that changes a Host.
