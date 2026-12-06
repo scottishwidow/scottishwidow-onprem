@@ -1,10 +1,6 @@
 ---
-- name: Install acl so that Ansible can run tasks as the Pod Account
-  ansible.builtin.apt:
-    name: acl
-    state: present
-    update_cache: true
-    cache_valid_time: 3600
+- name: Install the packages of the Pod Account for the Platform
+  ansible.builtin.include_tasks: "{{ platform }}.yml"
 
 - name: Create the Pod Account
   ansible.builtin.user:
@@ -25,6 +21,7 @@
   loop:
     - subuid
     - subgid
+  notify: Migrate the Podman storage of the Pod Account
 
 - name: Keep the systemd manager of the Pod Account running without a login
   ansible.builtin.command:
@@ -46,4 +43,4 @@
   ansible.builtin.wait_for:
     path: "/run/user/{{ nextcloud_pod_account_uid }}/bus"
     timeout: 60
-  when: nextcloud_pod_account_uid | length > 0
+  when: nextcloud_pod_account_manager_available

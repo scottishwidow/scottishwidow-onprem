@@ -1,0 +1,10 @@
+---
+# Podman keeps the old ranges in its storage until a migrate.
+- name: Migrate the Podman storage of the Pod Account
+  ansible.builtin.command:
+    argv: [podman, system, migrate]
+  changed_when: true
+  become: true
+  become_user: "{{ nextcloud_pod_account }}"
+  environment: "{{ nextcloud_pod_account_manager_environment }}"
+  when: nextcloud_pod_account_manager_available

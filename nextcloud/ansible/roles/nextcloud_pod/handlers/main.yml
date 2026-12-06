@@ -1,39 +1,29 @@
 ---
-- name: Reload the systemd manager of the Pod Account
-  ansible.builtin.systemd_service:
-    daemon_reload: true
-    scope: user
+- name: Manage units of the Pod Account
   become: true
   become_user: "{{ nextcloud_pod_account }}"
-  environment: "{{ nextcloud_pod_user_manager_environment }}"
-  when: nextcloud_pod_account_uid | length > 0
+  environment: "{{ nextcloud_pod_account_manager_environment }}"
+  when: nextcloud_pod_account_manager_available
+  block:
+    - name: Reload the systemd manager of the Pod Account
+      ansible.builtin.systemd_service:
+        daemon_reload: true
+        scope: user
 
-- name: Restart the pod
-  ansible.builtin.systemd_service:
-    name: "{{ nextcloud_pod_unit }}"
-    state: restarted
-    scope: user
-  become: true
-  become_user: "{{ nextcloud_pod_account }}"
-  environment: "{{ nextcloud_pod_user_manager_environment }}"
-  when: nextcloud_pod_account_uid | length > 0
+    - name: Restart the pod
+      ansible.builtin.systemd_service:
+        name: "{{ nextcloud_pod_unit }}"
+        state: restarted
+        scope: user
 
-- name: Restart Caddy
-  ansible.builtin.systemd_service:
-    name: "{{ nextcloud_caddy_unit }}"
-    state: restarted
-    scope: user
-  become: true
-  become_user: "{{ nextcloud_pod_account }}"
-  environment: "{{ nextcloud_pod_user_manager_environment }}"
-  when: nextcloud_pod_account_uid | length > 0
+    - name: Restart Caddy
+      ansible.builtin.systemd_service:
+        name: "{{ nextcloud_caddy_unit }}"
+        state: restarted
+        scope: user
 
-- name: Reload Caddy
-  ansible.builtin.systemd_service:
-    name: "{{ nextcloud_caddy_unit }}"
-    state: reloaded
-    scope: user
-  become: true
-  become_user: "{{ nextcloud_pod_account }}"
-  environment: "{{ nextcloud_pod_user_manager_environment }}"
-  when: nextcloud_pod_account_uid | length > 0
+    - name: Reload Caddy
+      ansible.builtin.systemd_service:
+        name: "{{ nextcloud_caddy_unit }}"
+        state: reloaded
+        scope: user

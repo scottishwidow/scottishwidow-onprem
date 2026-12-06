@@ -1,0 +1,10 @@
+---
+- name: Install the packages that the Pod Account needs
+  ansible.builtin.apt:
+    name:
+      # acl lets Ansible run tasks as the Pod Account. dbus-user-session gives its systemd manager a bus.
+      - acl
+      - dbus-user-session
+    state: present
+    update_cache: true
+    cache_valid_time: 3600

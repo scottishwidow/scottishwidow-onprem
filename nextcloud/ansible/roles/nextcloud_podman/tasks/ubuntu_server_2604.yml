@@ -1,0 +1,9 @@
+---
+- name: Install rootless Podman with pasta networking
+  ansible.builtin.apt:
+    name:
+      - podman
+      - passt
+      - uidmap
+      - catatonit
+    state: present

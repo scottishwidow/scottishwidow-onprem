@@ -53,5 +53,5 @@
     scope: user
   become: true
   become_user: "{{ nextcloud_pod_account }}"
-  environment: "{{ nextcloud_pod_user_manager_environment }}"
-  when: nextcloud_pod_account_uid | length > 0
+  environment: "{{ nextcloud_pod_account_manager_environment }}"
+  when: nextcloud_pod_account_manager_available

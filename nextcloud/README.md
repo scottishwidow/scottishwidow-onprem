@@ -1,6 +1,6 @@
 # Nextcloud
 
-The Nextcloud Service: a LAN-only file drive at `https://nextcloud.local.scottishwidow.click`.
+The Nextcloud Service: a LAN-only file drive. `nextcloud_hostname` in `inventory/group_vars/nextcloud/vars.yml` sets its hostname. This README writes it as `<nextcloud_hostname>`.
 
 The Service runs as one rootless Podman pod for the Pod Account `nextcloud`. Quadlet units start the pod from systemd. Caddy in the pod terminates TLS. certbot on the Host gets a Let's Encrypt certificate with the Route 53 DNS challenge.
 
@@ -33,14 +33,14 @@ Do these steps once, before the first run.
    }
    ```
 
-   `<hosted_zone_id>` is the ID of the hosted zone of `scottishwidow.click`. Create an access key for the IAM user.
+   `<hosted_zone_id>` is the ID of the hosted zone that contains `<nextcloud_hostname>`. Create an access key for the IAM user.
 3. Put the access key in the Vault file. See [Vault](#vault).
 4. Make a DHCP reservation for the Host on the router. The repository does not record the IP address.
-5. In Route 53, create an A record for `nextcloud.local.scottishwidow.click` that points to the reserved IP address.
+5. In Route 53, create an A record for `<nextcloud_hostname>` that points to the reserved IP address.
 6. Make sure that the router does not block DNS answers that point to private IP addresses (DNS rebind protection). On a LAN client, this command must show the reserved IP address:
 
    ```sh
-   nslookup nextcloud.local.scottishwidow.click
+   nslookup <nextcloud_hostname>
    ```
 
 ## Vault
