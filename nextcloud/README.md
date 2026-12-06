@@ -2,7 +2,7 @@
 
 The Nextcloud Service: a LAN-only file drive at `https://nextcloud.local.scottishwidow.click`.
 
-The Service runs as one rootless Podman pod for the `nextcloud` system user. Quadlet units start the pod from systemd. Caddy in the pod terminates TLS. certbot on the Host gets a Let's Encrypt certificate with the Route 53 DNS challenge.
+The Service runs as one rootless Podman pod for the Pod Account `nextcloud`. Quadlet units start the pod from systemd. Caddy in the pod terminates TLS. certbot on the Host gets a Let's Encrypt certificate with the Route 53 DNS challenge.
 
 The playbook is `nextcloud/ansible/site.yml`. It targets the `nextcloud` inventory group. The verify playbook is `nextcloud/ansible/verify.yml`. It is read-only.
 
@@ -51,6 +51,12 @@ The Vault file is `inventory/group_vars/nextcloud/vault.yml`. Ansible reads the 
 | --- | --- |
 | `vault_nextcloud_aws_access_key_id` | The access key ID of the IAM user |
 | `vault_nextcloud_aws_secret_access_key` | The secret access key of the IAM user |
+
+Create the file with:
+
+```sh
+uv run ansible-vault create inventory/group_vars/nextcloud/vault.yml
+```
 
 Edit the file with:
 

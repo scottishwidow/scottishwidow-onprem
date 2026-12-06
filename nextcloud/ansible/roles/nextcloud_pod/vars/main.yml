@@ -1,7 +1,7 @@
 ---
 nextcloud_pod_unit: nextcloud-pod.service
-nextcloud_pod_quadlet_dir: "{{ nextcloud_system_user_home }}/.config/containers/systemd"
-nextcloud_pod_caddyfile: "{{ nextcloud_caddy_cert_dir | dirname }}/Caddyfile"
+nextcloud_pod_quadlet_dir: "{{ nextcloud_pod_account_home }}/.config/containers/systemd"
+nextcloud_pod_caddyfile: "{{ nextcloud_caddy_dir }}/Caddyfile"
 nextcloud_pod_caddy_admin_socket: unix//run/caddy-admin.sock
 nextcloud_pod_user_manager_environment:
-  XDG_RUNTIME_DIR: "/run/user/{{ nextcloud_user_uid }}"
+  XDG_RUNTIME_DIR: "/run/user/{{ nextcloud_pod_account_uid }}"

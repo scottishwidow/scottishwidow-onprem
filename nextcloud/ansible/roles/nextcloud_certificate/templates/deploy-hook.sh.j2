@@ -6,11 +6,11 @@ set -eu
 [ "${RENEWED_LINEAGE:-}" = "{{ nextcloud_certificate_lineage }}" ] || exit 0
 
 for file in fullchain.pem privkey.pem; do
-    install -o {{ nextcloud_system_user }} -g {{ nextcloud_system_user }} -m 0600 \
+    install -o {{ nextcloud_pod_account }} -g {{ nextcloud_pod_account }} -m 0600 \
         "$RENEWED_LINEAGE/$file" "{{ nextcloud_caddy_cert_dir }}/$file"
 done
 
 # On the first run Caddy is not started yet. It reads the files when it starts.
-if systemctl --user -M {{ nextcloud_system_user }}@ is-active --quiet {{ nextcloud_caddy_unit }}; then
-    systemctl --user -M {{ nextcloud_system_user }}@ reload {{ nextcloud_caddy_unit }}
+if systemctl --user -M {{ nextcloud_pod_account }}@ is-active --quiet {{ nextcloud_caddy_unit }}; then
+    systemctl --user -M {{ nextcloud_pod_account }}@ reload {{ nextcloud_caddy_unit }}
 fi

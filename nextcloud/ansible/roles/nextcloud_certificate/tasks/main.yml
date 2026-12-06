@@ -23,15 +23,15 @@
     mode: "0600"
   no_log: true
 
-- name: Create the Caddy directories of the Service user
+- name: Create the Caddy directories of the Pod Account
   ansible.builtin.file:
     path: "{{ item }}"
     state: directory
-    owner: "{{ nextcloud_system_user }}"
-    group: "{{ nextcloud_system_user }}"
+    owner: "{{ nextcloud_pod_account }}"
+    group: "{{ nextcloud_pod_account }}"
     mode: "0700"
   loop:
-    - "{{ nextcloud_caddy_cert_dir | dirname }}"
+    - "{{ nextcloud_caddy_dir }}"
     - "{{ nextcloud_caddy_cert_dir }}"
 
 - name: Create the certbot deploy hook directory

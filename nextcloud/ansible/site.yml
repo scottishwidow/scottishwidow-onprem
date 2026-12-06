@@ -11,7 +11,7 @@
         nextcloud_supported_platforms:
           - ubuntu_server_2604
   roles:
-    - nextcloud_user
+    - nextcloud_pod_account
     - nextcloud_podman
     - nextcloud_network
     - nextcloud_certificate

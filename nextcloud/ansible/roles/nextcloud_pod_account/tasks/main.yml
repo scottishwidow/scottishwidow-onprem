@@ -1,0 +1,49 @@
+---
+- name: Install acl so that Ansible can run tasks as the Pod Account
+  ansible.builtin.apt:
+    name: acl
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Create the Pod Account
+  ansible.builtin.user:
+    name: "{{ nextcloud_pod_account }}"
+    system: true
+    home: "{{ nextcloud_pod_account_home }}"
+    create_home: true
+    shell: /usr/sbin/nologin
+
+- name: Give the Pod Account subordinate UID and GID ranges
+  ansible.builtin.lineinfile:
+    path: "/etc/{{ item }}"
+    regexp: "^{{ nextcloud_pod_account }}:"
+    line: "{{ nextcloud_pod_account }}:{{ nextcloud_pod_account_subid_start }}:{{ nextcloud_pod_account_subid_count }}"
+    owner: root
+    group: root
+    mode: "0644"
+  loop:
+    - subuid
+    - subgid
+
+- name: Keep the systemd manager of the Pod Account running without a login
+  ansible.builtin.command:
+    argv: [loginctl, enable-linger, "{{ nextcloud_pod_account }}"]
+    creates: "/var/lib/systemd/linger/{{ nextcloud_pod_account }}"
+
+- name: Read the passwd entry of the Pod Account
+  ansible.builtin.getent:
+    database: passwd
+    key: "{{ nextcloud_pod_account }}"
+    fail_key: false
+
+# In check mode on a new Host the user does not exist yet, so tasks that need its systemd manager are skipped.
+- name: Remember the UID of the Pod Account
+  ansible.builtin.set_fact:
+    nextcloud_pod_account_uid: "{{ (ansible_facts.getent_passwd[nextcloud_pod_account] or [none, ''])[1] }}"
+
+- name: Wait for the systemd manager of the Pod Account
+  ansible.builtin.wait_for:
+    path: "/run/user/{{ nextcloud_pod_account_uid }}/bus"
+    timeout: 60
+  when: nextcloud_pod_account_uid | length > 0

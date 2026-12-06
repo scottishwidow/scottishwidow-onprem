@@ -1,10 +1,10 @@
 ---
 nextcloud_hostname: nextcloud.local.scottishwidow.click
-nextcloud_https_port: 443
 
-nextcloud_system_user: nextcloud
-nextcloud_system_user_home: /var/lib/nextcloud
-nextcloud_caddy_cert_dir: "{{ nextcloud_system_user_home }}/caddy/certs"
+nextcloud_pod_account: nextcloud
+nextcloud_pod_account_home: /var/lib/nextcloud
+nextcloud_caddy_dir: "{{ nextcloud_pod_account_home }}/caddy"
+nextcloud_caddy_cert_dir: "{{ nextcloud_caddy_dir }}/certs"
 nextcloud_caddy_unit: nextcloud-caddy.service
 
 nextcloud_caddy_image:
