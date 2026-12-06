@@ -1,0 +1,73 @@
+---
+- name: Install certbot with the Route 53 DNS plugin
+  ansible.builtin.apt:
+    name:
+      - certbot
+      - python3-certbot-dns-route53
+    state: present
+
+- name: Create the AWS configuration directory of root
+  ansible.builtin.file:
+    path: /root/.aws
+    state: directory
+    owner: root
+    group: root
+    mode: "0700"
+
+- name: Write the AWS credentials for the DNS challenge
+  ansible.builtin.template:
+    src: aws-credentials.j2
+    dest: /root/.aws/credentials
+    owner: root
+    group: root
+    mode: "0600"
+  no_log: true
+
+- name: Create the Caddy directories of the Service user
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: "{{ nextcloud_system_user }}"
+    group: "{{ nextcloud_system_user }}"
+    mode: "0700"
+  loop:
+    - "{{ nextcloud_caddy_cert_dir | dirname }}"
+    - "{{ nextcloud_caddy_cert_dir }}"
+
+- name: Create the certbot deploy hook directory
+  ansible.builtin.file:
+    path: /etc/letsencrypt/renewal-hooks/deploy
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Write the deploy hook that gives the certificate to Caddy
+  ansible.builtin.template:
+    src: deploy-hook.sh.j2
+    dest: "{{ nextcloud_certificate_deploy_hook }}"
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Get the certificate from Let's Encrypt
+  ansible.builtin.command:
+    argv:
+      - certbot
+      - certonly
+      - --non-interactive
+      - --agree-tos
+      - --register-unsafely-without-email
+      - --dns-route53
+      - --cert-name
+      - "{{ nextcloud_hostname }}"
+      - --domain
+      - "{{ nextcloud_hostname }}"
+    creates: "/etc/letsencrypt/renewal/{{ nextcloud_hostname }}.conf"
+
+- name: Give the certificate to Caddy
+  ansible.builtin.command:
+    argv: ["{{ nextcloud_certificate_deploy_hook }}"]
+    creates: "{{ nextcloud_caddy_cert_dir }}/fullchain.pem"
+  environment:
+    RENEWED_LINEAGE: "{{ nextcloud_certificate_lineage }}"

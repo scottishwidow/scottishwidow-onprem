@@ -1,0 +1,29 @@
+---
+- name: Reload the systemd manager of the Service user
+  ansible.builtin.systemd_service:
+    daemon_reload: true
+    scope: user
+  become: true
+  become_user: "{{ nextcloud_system_user }}"
+  environment: "{{ nextcloud_pod_user_manager_environment }}"
+  when: nextcloud_user_uid | length > 0
+
+- name: Restart the pod
+  ansible.builtin.systemd_service:
+    name: "{{ nextcloud_pod_unit }}"
+    state: restarted
+    scope: user
+  become: true
+  become_user: "{{ nextcloud_system_user }}"
+  environment: "{{ nextcloud_pod_user_manager_environment }}"
+  when: nextcloud_user_uid | length > 0
+
+- name: Restart Caddy
+  ansible.builtin.systemd_service:
+    name: "{{ nextcloud_caddy_unit }}"
+    state: restarted
+    scope: user
+  become: true
+  become_user: "{{ nextcloud_system_user }}"
+  environment: "{{ nextcloud_pod_user_manager_environment }}"
+  when: nextcloud_user_uid | length > 0

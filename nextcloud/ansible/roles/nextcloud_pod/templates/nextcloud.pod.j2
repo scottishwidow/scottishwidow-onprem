@@ -1,0 +1,11 @@
+{{ ansible_managed | comment }}
+[Unit]
+Description=Nextcloud pod
+
+[Pod]
+PodName=nextcloud
+Network=pasta
+PublishPort={{ nextcloud_https_port }}:443
+
+[Install]
+WantedBy=default.target

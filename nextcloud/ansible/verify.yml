@@ -1,0 +1,11 @@
+---
+- name: Verify the Nextcloud Service as a LAN client sees it
+  hosts: nextcloud
+  gather_facts: false
+  become: false
+  tasks:
+    - name: "Check 1 (TLS): the hostname presents a valid, trusted certificate for that name"
+      ansible.builtin.uri:
+        url: "https://{{ nextcloud_hostname }}/"
+        validate_certs: true
+      delegate_to: localhost

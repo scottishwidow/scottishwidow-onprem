@@ -23,6 +23,8 @@ On the Control Node, install:
 
 You also need an SSH key pair. `admin_user_ssh_public_key_path` in [`inventory/group_vars/all.yml`](inventory/group_vars/all.yml) sets the path of the public key. The private key has the same path without `.pub`.
 
+You also need the Ansible Vault password in `~/.ansible/homelab-vault-password`, with mode `0600`. `vault_password_file` in [`ansible.cfg`](ansible.cfg) sets this path. Ansible and ansible-lint stop if the file does not exist.
+
 ## Set up the Control Node
 
 Run these commands from the repository root:

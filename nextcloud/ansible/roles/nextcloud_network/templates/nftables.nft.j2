@@ -1,0 +1,8 @@
+{{ ansible_managed | comment }}
+
+# The table and chain declarations make this file valid on its own. They add to the Baseline chain when it exists.
+table inet filter {
+    chain input {
+        ip saddr {{ lan_ipv4_cidr }} tcp dport {{ nextcloud_https_port }} accept
+    }
+}

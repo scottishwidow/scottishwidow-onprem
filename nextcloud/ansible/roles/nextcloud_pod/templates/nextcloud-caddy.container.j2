@@ -1,0 +1,20 @@
+{{ ansible_managed | comment }}
+[Unit]
+Description=Caddy reverse proxy for Nextcloud
+
+[Container]
+ContainerName=nextcloud-caddy
+Image={{ nextcloud_caddy_image }}
+Pod=nextcloud.pod
+Volume={{ nextcloud_pod_caddyfile }}:/etc/caddy/Caddyfile:ro
+Volume={{ nextcloud_caddy_cert_dir }}:/etc/caddy/certs:ro
+NoNewPrivileges=true
+
+[Service]
+ExecReload=/usr/bin/podman exec nextcloud-caddy caddy reload --config /etc/caddy/Caddyfile --address {{ nextcloud_pod_caddy_admin_socket }} --force
+Restart=always
+# The first start pulls the image.
+TimeoutStartSec=900
+
+[Install]
+WantedBy=default.target
