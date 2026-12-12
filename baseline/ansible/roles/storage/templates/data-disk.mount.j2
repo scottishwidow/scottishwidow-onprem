@@ -1,0 +1,12 @@
+{{ ansible_managed | comment }}
+[Unit]
+Description=Data Disk {{ storage_data_disk.label }}
+
+[Mount]
+What=/dev/disk/by-uuid/{{ storage_filesystem_uuid.stdout }}
+Where={{ storage_data_disk.mount_point }}
+Type=ext4
+Options=nofail
+
+[Install]
+WantedBy=local-fs.target

@@ -6,3 +6,9 @@ hardware:
   storage:
     - type: sata_ssd
       size_gb: 256
+      by_id: /dev/disk/by-id/ata-Patriot_P210_256GB_AA000000000000002745
+    - type: sata_ssd
+      size_gb: 256
+      by_id: /dev/disk/by-id/ata-GIGABYTE_GP-GSTFS31256GTND_SN252708918113
+      mount_point: /srv/nextcloud/data
+      label: nextcloud-data
