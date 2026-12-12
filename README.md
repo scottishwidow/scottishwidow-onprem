@@ -7,7 +7,7 @@ Configuration for the Services and Hosts of a homelab, managed with Ansible.
 | Path | Content |
 | --- | --- |
 | `baseline/` | The Baseline. See [`baseline/README.md`](baseline/README.md). |
-| `nextcloud/` | The Nextcloud Service. |
+| `nextcloud/` | The Nextcloud Service. See [`nextcloud/README.md`](nextcloud/README.md). |
 | `inventory/` | The Hosts, their Platform, and their hardware. |
 | `docs/` | Agent documentation. |
 
@@ -22,6 +22,8 @@ On the Control Node, install:
 - [Docker](https://docs.docker.com/engine/install/). The `lychee` pre-commit hook runs in a container to check the links in Markdown files.
 
 You also need an SSH key pair. `admin_user_ssh_public_key_path` in [`inventory/group_vars/all.yml`](inventory/group_vars/all.yml) sets the path of the public key. The private key has the same path without `.pub`.
+
+You also need the Ansible Vault password in `~/.ansible/homelab-vault-password`, with mode `0600`. `vault_password_file` in [`ansible.cfg`](ansible.cfg) sets this path. Ansible and ansible-lint stop if the file does not exist.
 
 ## Set up the Control Node
 
@@ -44,7 +46,7 @@ uv run ansible-playbook <playbook> --check --diff
 uv run ansible-playbook <playbook>
 ```
 
-Baseline and each Service have a `README.md` with their playbook and the steps that apply to them only. See [`baseline/README.md`](baseline/README.md).
+Baseline and each Service have a `README.md` with their playbook and the steps that apply to them only. See [`baseline/README.md`](baseline/README.md) and [`nextcloud/README.md`](nextcloud/README.md).
 
 ## Hosts
 

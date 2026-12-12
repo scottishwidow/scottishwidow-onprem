@@ -1,0 +1,5 @@
+---
+nextcloud_pod_unit: nextcloud-pod.service
+nextcloud_pod_quadlet_dir: "{{ nextcloud_pod_account_home }}/.config/containers/systemd"
+nextcloud_pod_caddyfile: "{{ nextcloud_caddy_dir }}/Caddyfile"
+nextcloud_pod_caddy_admin_socket: unix//run/caddy-admin.sock

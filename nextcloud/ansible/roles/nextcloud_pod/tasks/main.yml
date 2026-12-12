@@ -1,0 +1,57 @@
+---
+- name: Create the Quadlet directory of the Pod Account
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: "{{ nextcloud_pod_account }}"
+    group: "{{ nextcloud_pod_account }}"
+    mode: "0700"
+  loop:
+    - "{{ nextcloud_pod_account_home }}/.config"
+    - "{{ nextcloud_pod_account_home }}/.config/containers"
+    - "{{ nextcloud_pod_quadlet_dir }}"
+
+- name: Write the Caddy configuration
+  ansible.builtin.template:
+    src: Caddyfile.j2
+    dest: "{{ nextcloud_pod_caddyfile }}"
+    owner: "{{ nextcloud_pod_account }}"
+    group: "{{ nextcloud_pod_account }}"
+    mode: "0600"
+  notify: Reload Caddy
+
+- name: Write the pod Quadlet unit
+  ansible.builtin.template:
+    src: nextcloud.pod.j2
+    dest: "{{ nextcloud_pod_quadlet_dir }}/nextcloud.pod"
+    owner: "{{ nextcloud_pod_account }}"
+    group: "{{ nextcloud_pod_account }}"
+    mode: "0600"
+  notify:
+    - Reload the systemd manager of the Pod Account
+    - Restart the pod
+
+- name: Write the Caddy Quadlet unit
+  ansible.builtin.template:
+    src: nextcloud-caddy.container.j2
+    dest: "{{ nextcloud_pod_quadlet_dir }}/nextcloud-caddy.container"
+    owner: "{{ nextcloud_pod_account }}"
+    group: "{{ nextcloud_pod_account }}"
+    mode: "0600"
+  notify:
+    - Reload the systemd manager of the Pod Account
+    - Restart Caddy
+
+- name: Apply changed units before the pod starts
+  ansible.builtin.meta: flush_handlers
+
+# Quadlet generates the units, so they cannot be enabled. The [Install] section starts them at boot.
+- name: Start the pod
+  ansible.builtin.systemd_service:
+    name: "{{ nextcloud_pod_unit }}"
+    state: started
+    scope: user
+  become: true
+  become_user: "{{ nextcloud_pod_account }}"
+  environment: "{{ nextcloud_pod_account_manager_environment }}"
+  when: nextcloud_pod_account_manager_available

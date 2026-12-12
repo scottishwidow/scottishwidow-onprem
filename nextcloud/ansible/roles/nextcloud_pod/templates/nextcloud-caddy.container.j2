@@ -1,0 +1,20 @@
+{{ ansible_managed | comment }}
+[Unit]
+Description=Caddy reverse proxy for Nextcloud
+
+[Container]
+ContainerName=nextcloud-caddy
+Image={{ nextcloud_caddy_image }}
+Pod=nextcloud.pod
+# Mount the directory, not single files. Ansible and the deploy hook replace files, and a file mount keeps the old file.
+Volume={{ nextcloud_caddy_dir }}:/etc/caddy:ro
+NoNewPrivileges=true
+
+[Service]
+ExecReload=/usr/bin/podman exec nextcloud-caddy caddy reload --config /etc/caddy/Caddyfile --address {{ nextcloud_pod_caddy_admin_socket }} --force
+Restart=always
+# The first start pulls the image.
+TimeoutStartSec=900
+
+[Install]
+WantedBy=default.target

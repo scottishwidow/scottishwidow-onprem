@@ -1,0 +1,14 @@
+---
+nextcloud_hostname: nextcloud.local.scottishwidow.click
+
+nextcloud_pod_account: nextcloud
+nextcloud_pod_account_home: /var/lib/nextcloud
+nextcloud_caddy_dir: "{{ nextcloud_pod_account_home }}/caddy"
+nextcloud_caddy_cert_dir: "{{ nextcloud_caddy_dir }}/certs"
+nextcloud_caddy_unit: nextcloud-caddy.service
+
+nextcloud_caddy_image:
+  docker.io/library/caddy@sha256:4851e54a46b206517c574821bb5cc67f170d2156041e9fbc4c9193b45e84a75b  # 2.11.9
+
+nextcloud_aws_access_key_id: "{{ vault_nextcloud_aws_access_key_id }}"
+nextcloud_aws_secret_access_key: "{{ vault_nextcloud_aws_secret_access_key }}"

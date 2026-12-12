@@ -1,0 +1,4 @@
+---
+nextcloud_pod_account_manager_available: "{{ nextcloud_pod_account_uid | length > 0 }}"
+nextcloud_pod_account_manager_environment:
+  XDG_RUNTIME_DIR: "/run/user/{{ nextcloud_pod_account_uid }}"

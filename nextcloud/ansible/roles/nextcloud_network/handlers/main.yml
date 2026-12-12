@@ -1,0 +1,10 @@
+---
+- name: Apply sysctl settings
+  ansible.builtin.service:
+    name: systemd-sysctl
+    state: restarted
+
+- name: Reload nftables
+  ansible.builtin.service:
+    name: nftables
+    state: reloaded

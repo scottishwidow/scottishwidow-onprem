@@ -1,0 +1,12 @@
+{{ ansible_managed | comment }}
+{
+	# A socket in the Caddy container keeps the admin API away from the other containers in the pod.
+	admin {{ nextcloud_pod_caddy_admin_socket }}
+	# certbot on the Host gets the certificate, not Caddy.
+	auto_https off
+}
+
+https://{{ nextcloud_hostname }} {
+	tls /etc/caddy/certs/fullchain.pem /etc/caddy/certs/privkey.pem
+	respond "Nextcloud is not installed yet." 200
+}

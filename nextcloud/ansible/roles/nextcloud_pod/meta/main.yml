@@ -1,0 +1,4 @@
+---
+dependencies:
+  - role: nextcloud_pod_account
+  - role: nextcloud_podman

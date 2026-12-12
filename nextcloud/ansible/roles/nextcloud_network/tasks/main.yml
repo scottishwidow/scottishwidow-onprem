@@ -1,0 +1,20 @@
+---
+- name: Let the Pod Account bind the HTTPS port
+  ansible.builtin.template:
+    src: sysctl.conf.j2
+    # The last file that sets a key wins, so this file must sort after the Platform defaults and 90-baseline.conf.
+    dest: /etc/sysctl.d/90-nextcloud.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Apply sysctl settings
+
+- name: Accept HTTPS from the LAN
+  ansible.builtin.template:
+    src: nftables.nft.j2
+    dest: /etc/nftables.d/nextcloud.nft
+    owner: root
+    group: root
+    mode: "0644"
+    validate: nft -c -f %s
+  notify: Reload nftables

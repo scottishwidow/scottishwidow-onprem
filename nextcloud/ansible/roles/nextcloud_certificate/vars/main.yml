@@ -1,0 +1,3 @@
+---
+nextcloud_certificate_deploy_hook: /etc/letsencrypt/renewal-hooks/deploy/nextcloud-caddy
+nextcloud_certificate_lineage: "/etc/letsencrypt/live/{{ nextcloud_hostname }}"
