@@ -1,6 +1,10 @@
 ---
 extends: default
 
+# Ansible Vault files are encrypted text, not YAML.
+ignore: |
+  **/vault.yml
+
 rules:
   braces:
     max-spaces-inside: 1
