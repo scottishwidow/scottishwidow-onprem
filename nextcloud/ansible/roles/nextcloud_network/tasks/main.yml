@@ -2,7 +2,7 @@
 - name: Let the Pod Account bind the HTTPS port
   ansible.builtin.template:
     src: sysctl.conf.j2
-    # The highest file name wins, so this file must sort after the Platform defaults.
+    # The last file that sets a key wins, so this file must sort after the Platform defaults and 90-baseline.conf.
     dest: /etc/sysctl.d/90-nextcloud.conf
     owner: root
     group: root

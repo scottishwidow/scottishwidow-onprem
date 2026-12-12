@@ -2,7 +2,7 @@
 
 How to deploy the [Nextcloud Service](GLOSSARY.md), a LAN-only file drive. This README writes the value of `nextcloud_hostname` as `<nextcloud_hostname>`.
 
-The Service runs as one rootless Podman pod for the [Pod Account](GLOSSARY.md). Quadlet units start the pod from systemd. Caddy in the pod terminates TLS. certbot on the Host gets a Let's Encrypt certificate with the Route 53 DNS challenge. The ADRs in [`docs/adr/`](docs/adr/) give the reasons.
+The Service runs as one rootless Podman pod for the [Pod Account](GLOSSARY.md). Quadlet units start the pod from systemd. Caddy in the pod terminates TLS. certbot on the Host gets a Let's Encrypt certificate with the Route 53 DNS challenge. The ADRs in [`docs/adr/`](docs/adr/) give the reasons for the decisions about the Service.
 
 | Item | Location | Purpose |
 | --- | --- | --- |
@@ -99,9 +99,7 @@ The verify playbook sends its requests from the Control Node, so the Control Nod
 uv run ansible-playbook nextcloud/ansible/verify.yml
 ```
 
-It has these checks:
-
-1. TLS: the hostname presents a valid, trusted certificate for that name.
+The task names in [`verify.yml`](ansible/verify.yml) give the checks.
 
 ## Certificate renewal
 
