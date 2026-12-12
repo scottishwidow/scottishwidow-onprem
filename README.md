@@ -19,6 +19,7 @@ On the control node, install:
 
 - [uv](https://docs.astral.sh/uv/). uv installs the Python version and the Ansible packages that `pyproject.toml` specifies.
 - [pre-commit](https://pre-commit.com/), to run the linters before each commit.
+- [Docker](https://docs.docker.com/engine/install/). The `lychee` pre-commit hook runs in a container to check the links in Markdown files.
 
 You also need an SSH key pair. `admin_user_ssh_public_key_path` in `inventory/group_vars/all.yml` sets the path of the public key. The private key has the same path without `.pub`.
 
