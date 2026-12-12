@@ -10,8 +10,8 @@ Rules that an agent **must** obey when it writes or changes documentation in thi
 4. **Check.** This step is complete when all of these are true:
    - Each claim matches the source. Read the source again for each number, name, path, order, and for each absolute word such as `only`, `every` or `never`.
    - No other document contradicts the changed text. Search the repository for each term and value that you changed.
-   - Each relative link and anchor in the changed files points to a file and a heading that exist.
-   - `pre-commit run --files <changed files>` passes.
+   - `pre-commit run --files <changed files>` passes. The `lychee` hook checks the links and anchors in those files.
+   - When you renamed or removed a file or a heading, `pre-commit run lychee --all-files` passes. The broken links are in files that you did not change.
 
 ## Homes
 
