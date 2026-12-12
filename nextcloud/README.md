@@ -20,27 +20,7 @@ The Service runs as one rootless Podman pod for the [Pod Account](GLOSSARY.md). 
 Do these steps once, before the first run.
 
 1. Apply the Baseline to the Host. See [`baseline/README.md`](../baseline/README.md).
-2. Create an IAM user for certbot. Attach a policy that permits only these actions:
-
-   ```json
-   {
-     "Version": "2012-10-17",
-     "Statement": [
-       {
-         "Effect": "Allow",
-         "Action": ["route53:ListHostedZones", "route53:GetChange"],
-         "Resource": "*"
-       },
-       {
-         "Effect": "Allow",
-         "Action": "route53:ChangeResourceRecordSets",
-         "Resource": "arn:aws:route53:::hostedzone/<hosted_zone_id>"
-       }
-     ]
-   }
-   ```
-
-   `<hosted_zone_id>` is the ID of the hosted zone that contains `<nextcloud_hostname>`. Create an access key for the IAM user.
+2. Create an AWS access key for certbot. The key must permit `route53:ListHostedZones`, `route53:GetChange`, and `route53:ChangeResourceRecordSets` on the TXT record `_acme-challenge.<nextcloud_hostname>`.
 3. Put the access key in the Vault file. See [Vault](#vault).
 4. Make a DHCP reservation for the Host on the router. The repository does not record the IP address.
 5. In Route 53, create an A record for `<nextcloud_hostname>` that points to the reserved IP address.
