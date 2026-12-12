@@ -6,11 +6,9 @@ This file defines how coding agents should operate in this repository.
 
 A homelab repository. It holds the configuration for everything that runs at home. It is not specific to one Service.
 
-- **Baseline** (`baseline/`): configuration that every Host gets: initial setup, packages, and hardening. Part of it is specific to a Platform.
-- **Services** (one directory each, for example `nextcloud/`): configuration for one application. A Service depends on Baseline. Baseline never depends on a Service.
-- **Inventory** (`inventory/`): the Hosts, their Platform, and their hardware. Read it for current Host facts. Do not copy those facts into other files.
-
-Use the terms in `GLOSSARY-MAP.md` and the glossaries it points to.
+- [`README.md`](README.md#layout) gives the directory layout.
+- [`GLOSSARY-MAP.md`](GLOSSARY-MAP.md) gives the contexts and the relations between them. Use the terms in the glossaries that it points to.
+- [`inventory/hosts.yml`](inventory/hosts.yml) and `inventory/host_vars/` give the current Host facts. Read them. Do not copy those facts into other files.
 
 ## Ansible
 
@@ -27,7 +25,7 @@ Use the terms in `GLOSSARY-MAP.md` and the glossaries it points to.
 
 - **Be concise.** Write in ASD-STE100 Simplified Technical English.
 - **Never document** anything unless asked specifically to do so.
-- **Before you write or change documentation**, read `DOCUMENTATION.md` and obey it.
+- **Before you write or change documentation**, read [`DOCUMENTATION.md`](DOCUMENTATION.md) and obey it.
 
 ## Code Comments
 
@@ -42,7 +40,7 @@ Use the terms in `GLOSSARY-MAP.md` and the glossaries it points to.
 
 ## Security
 
-Before adding, removing, or changing a dependency, read `SECURITY.md` and obey its supply-chain rules.
+Before adding, removing, or changing a dependency, read [`SECURITY.md`](SECURITY.md) and obey its supply-chain rules.
 
 ## Git
 
@@ -62,12 +60,12 @@ Before adding, removing, or changing a dependency, read `SECURITY.md` and obey i
 
 ### Issue tracker
 
-Issues are tracked in GitHub Issues for `scottishwidow/scottishwidow-onprem` through the `gh` CLI. See `docs/agents/issue-tracker.md`.
+Issues are tracked in GitHub Issues for `scottishwidow/scottishwidow-onprem` through the `gh` CLI. See [`docs/agents/issue-tracker.md`](docs/agents/issue-tracker.md).
 
 ### Triage labels
 
-The repo uses the five default triage labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+The repository uses the five default triage labels. See [`docs/agents/triage-labels.md`](docs/agents/triage-labels.md).
 
 ### Domain docs
 
-Multi-context: `GLOSSARY-MAP.md` at the repo root points to one `GLOSSARY.md` per context (`baseline/`, `nextcloud/`). See `docs/agents/domain.md`.
+The repository has more than one context. [`GLOSSARY-MAP.md`](GLOSSARY-MAP.md) points to the `GLOSSARY.md` of each context. See [`docs/agents/domain.md`](docs/agents/domain.md).
