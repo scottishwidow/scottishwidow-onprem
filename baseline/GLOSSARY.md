@@ -23,3 +23,11 @@ _Avoid_: Root, ansible user, service account
 **Platform**:
 The operating system family and release that a Host runs, for example Ubuntu Server 26.04 LTS. Each Host has exactly one Platform.
 _Avoid_: Distro, flavour, OS image
+
+**System Disk**:
+The disk on a Host that holds the operating system.
+_Avoid_: System SSD, OS disk, boot disk
+
+**Data Disk**:
+A disk on a Host that holds the data of one Service and not the operating system.
+_Avoid_: Data drive, storage disk, volume
