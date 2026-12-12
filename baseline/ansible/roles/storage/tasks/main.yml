@@ -1,0 +1,14 @@
+---
+- name: Check each Data Disk before any change
+  ansible.builtin.include_tasks: check_data_disk.yml
+  loop: "{{ storage_data_disks }}"
+  loop_control:
+    loop_var: storage_data_disk
+    label: "{{ storage_data_disk.by_id }}"
+
+- name: Prepare and mount each Data Disk
+  ansible.builtin.include_tasks: mount_data_disk.yml
+  loop: "{{ storage_data_disks }}"
+  loop_control:
+    loop_var: storage_data_disk
+    label: "{{ storage_data_disk.by_id }}"

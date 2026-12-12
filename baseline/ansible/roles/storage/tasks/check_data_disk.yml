@@ -1,0 +1,65 @@
+---
+- name: Make sure that the Data Disk has a valid label
+  ansible.builtin.assert:
+    that:
+      - storage_data_disk.label is defined
+      - storage_data_disk.label | length > 0
+      - storage_data_disk.label | length <= storage_label_max_length
+    fail_msg: >-
+      The Data Disk {{ storage_data_disk.by_id }} must have a label of 1 to
+      {{ storage_label_max_length }} characters.
+    quiet: true
+
+- name: Find the device of the Data Disk
+  ansible.builtin.stat:
+    path: "{{ storage_data_disk.by_id }}"
+    follow: true
+  register: storage_disk_device
+
+- name: Stop when the device of the Data Disk does not exist
+  ansible.builtin.fail:
+    msg: "The Data Disk {{ storage_data_disk.by_id }} is not a block device on {{ inventory_hostname }}."
+  when: not (storage_disk_device.stat.exists and storage_disk_device.stat.isblk)
+
+- name: Read the signatures on the Data Disk
+  ansible.builtin.command:
+    argv: [wipefs, --no-act, --json, "{{ storage_data_disk.by_id }}"]
+  register: storage_disk_signatures
+  changed_when: false
+  check_mode: false
+
+- name: Read the partitions on the Data Disk
+  ansible.builtin.command:
+    argv: [lsblk, --json, --paths, --output, "NAME,TYPE,FSTYPE,LABEL", "{{ storage_data_disk.by_id }}"]
+  register: storage_disk_layout
+  changed_when: false
+  check_mode: false
+
+- name: Record the state of the Data Disk
+  ansible.builtin.set_fact:
+    storage_disk_states: >-
+      {{ storage_disk_states | default({}) | combine({storage_data_disk.by_id: storage_disk_state}) }}
+  vars:
+    storage_signatures: >-
+      {{ (storage_disk_signatures.stdout | from_json).signatures
+         if storage_disk_signatures.stdout | length > 0 else [] }}
+    storage_partitions: "{{ (storage_disk_layout.stdout | from_json).blockdevices[0].children | default([]) }}"
+    storage_disk_state: >-
+      {%- if storage_signatures | length == 0 and storage_partitions | length == 0 -%}
+      blank
+      {%- elif storage_partitions | length == 1
+            and storage_partitions[0].type == 'part'
+            and storage_partitions[0].fstype == 'ext4'
+            and storage_partitions[0].label == storage_data_disk.label -%}
+      formatted
+      {%- else -%}
+      unknown
+      {%- endif -%}
+
+- name: Stop when the Data Disk has a layout that the role does not manage
+  ansible.builtin.fail:
+    msg: >-
+      The Data Disk {{ storage_data_disk.by_id }} is not blank and does not have one ext4
+      partition with the label {{ storage_data_disk.label }}. The role does not change this disk.
+      Read its layout with: lsblk -o NAME,TYPE,FSTYPE,LABEL {{ storage_data_disk.by_id }}
+  when: storage_disk_states[storage_data_disk.by_id] == 'unknown'

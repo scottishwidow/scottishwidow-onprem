@@ -1,0 +1,69 @@
+---
+- name: Partition and format the blank Data Disk
+  when: storage_disk_states[storage_data_disk.by_id] == 'blank'
+  block:
+    - name: Create one Linux partition that uses the full Data Disk
+      ansible.builtin.command:
+        argv: [sgdisk, --new=1:0:0, --typecode=1:8300, "{{ storage_data_disk.by_id }}"]
+      changed_when: true
+
+    - name: Wait until udev creates the partition device
+      ansible.builtin.command:
+        argv: [udevadm, settle]
+      changed_when: false
+
+    - name: Create the ext4 filesystem on the partition
+      ansible.builtin.command:
+        argv: [mkfs.ext4, -m, "0", -L, "{{ storage_data_disk.label }}", "{{ storage_partition }}"]
+      changed_when: true
+
+    - name: Wait until udev records the filesystem
+      ansible.builtin.command:
+        argv: [udevadm, settle]
+      changed_when: false
+
+- name: Mount the Data Disk
+  # In check mode, the partition of a blank Data Disk does not exist yet.
+  when: not (ansible_check_mode and storage_disk_states[storage_data_disk.by_id] == 'blank')
+  block:
+    - name: Read the filesystem UUID of the partition
+      ansible.builtin.command:
+        argv: [blkid, --probe, --match-tag, UUID, --output, value, "{{ storage_partition }}"]
+      register: storage_filesystem_uuid
+      changed_when: false
+      check_mode: false
+
+    - name: Find the mount unit name of the mount point
+      ansible.builtin.command:
+        argv: [systemd-escape, --path, --suffix=mount, "{{ storage_data_disk.mount_point }}"]
+      register: storage_mount_unit
+      changed_when: false
+      check_mode: false
+
+    - name: Create the mount point
+      ansible.builtin.file:
+        path: "{{ storage_data_disk.mount_point }}"
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+      # When the filesystem is mounted, the Service owns the filesystem root.
+      when: storage_data_disk.mount_point not in ansible_facts.mounts | map(attribute='mount')
+
+    - name: Write the mount unit
+      ansible.builtin.template:
+        src: data-disk.mount.j2
+        dest: "/etc/systemd/system/{{ storage_mount_unit.stdout }}"
+        owner: root
+        group: root
+        mode: "0644"
+      register: storage_mount_unit_file
+
+    - name: Enable and start the mount unit
+      ansible.builtin.systemd_service:
+        name: "{{ storage_mount_unit.stdout }}"
+        daemon_reload: "{{ storage_mount_unit_file is changed }}"
+        state: "{{ 'restarted' if storage_mount_unit_file is changed else 'started' }}"
+        enabled: true
+      # In check mode, systemd does not know a new mount unit.
+      when: not (ansible_check_mode and storage_mount_unit_file is changed)

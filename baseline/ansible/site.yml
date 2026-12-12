@@ -12,6 +12,7 @@
           - ubuntu_server_2604
   roles:
     - packages
+    - storage
     - time
     - sysctl
     - journald

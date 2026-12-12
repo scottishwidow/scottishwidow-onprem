@@ -1,0 +1,4 @@
+---
+storage_data_disks: "{{ hardware.storage | default([]) | selectattr('mount_point', 'defined') | list }}"
+storage_label_max_length: 16
+storage_partition: "{{ storage_data_disk.by_id }}-part1"
