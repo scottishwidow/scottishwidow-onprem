@@ -7,7 +7,7 @@ Configuration for the Services and Hosts of a homelab, managed with Ansible.
 | Path | Content |
 | --- | --- |
 | `baseline/` | The Baseline. See [`baseline/README.md`](baseline/README.md). |
-| `nextcloud/` | The Nextcloud Service. |
+| `nextcloud/` | The Nextcloud Service. See [`nextcloud/README.md`](nextcloud/README.md). |
 | `inventory/` | The Hosts, their Platform, and their hardware. |
 | `docs/` | Agent documentation. |
 
@@ -46,7 +46,7 @@ uv run ansible-playbook <playbook> --check --diff
 uv run ansible-playbook <playbook>
 ```
 
-Baseline and each Service have a `README.md` with their playbook and the steps that apply to them only. See [`baseline/README.md`](baseline/README.md).
+Baseline and each Service have a `README.md` with their playbook and the steps that apply to them only. See [`baseline/README.md`](baseline/README.md) and [`nextcloud/README.md`](nextcloud/README.md).
 
 ## Hosts
 

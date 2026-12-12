@@ -8,5 +8,5 @@ The rootless pod must publish port 443, but by default only root can bind ports 
 
 ## Consequences
 
-- The drop-in is a Service file outside the nftables include directory (see `baseline/docs/adr/0001-services-open-ports-through-nftables-include-directory.md`). Baseline must not set this key.
+- The drop-in is a Service file outside the nftables include directory (see [Baseline ADR 0001](../../../baseline/docs/adr/0001-services-open-ports-through-nftables-include-directory.md)). Baseline must not set this key.
 - The drop-in must sort after the Baseline drop-in, because the last file that sets a key wins.

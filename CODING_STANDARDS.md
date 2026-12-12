@@ -20,12 +20,8 @@ These rules apply to all Ansible code in this repository: Baseline and every Ser
 
 ## Names
 
-- **Use glossary terms in code.** Role names, variable names, and task names use the terms in `GLOSSARY-MAP.md` and the glossaries it points to. Before you name a new concept in code, add its term to the glossary of the context.
-
-## Documentation
-
-- **Refer to inventory variables by name.** Documentation, READMEs included, gives the variable name and the file that sets it. Do not copy the value.
+- **Use glossary terms in code.** Role names, variable names, and task names use the terms in [`GLOSSARY-MAP.md`](GLOSSARY-MAP.md) and the glossaries it points to. When a new concept in code has no term, ask the user before you add a term to the glossary of the context.
 
 ## Decisions
 
-- **Record Host changes outside the include directory in an ADR.** A Service can open ports through the nftables include directory (see `baseline/docs/adr/0001-services-open-ports-through-nftables-include-directory.md`). Any other change that a Service makes to Host-wide behavior, for example a kernel parameter, needs an ADR in the context of the Service. Package installs do not need an ADR.
+- **Record Host changes outside the include directory in an ADR.** A Service can open ports through the nftables include directory (see [Baseline ADR 0001](baseline/docs/adr/0001-services-open-ports-through-nftables-include-directory.md)). Any other change that a Service makes to Host-wide behavior, for example a kernel parameter, needs an ADR in the context of the Service. Package installs do not need an ADR.
