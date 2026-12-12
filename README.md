@@ -1,29 +1,29 @@
 # scottishwidow-onprem
 
-Configuration for the services and hosts of a homelab, managed with Ansible.
+Configuration for the Services and Hosts of a homelab, managed with Ansible.
 
 ## Layout
 
 | Path | Content |
 | --- | --- |
-| `baseline/` | Configuration that every Host gets: initial setup, packages, and hardening. See `baseline/README.md`. |
-| `nextcloud/` | The Nextcloud Service |
-| `inventory/` | The Hosts, their Platform, and their hardware |
-| `docs/` | Agent and decision documentation |
+| `baseline/` | The Baseline. See [`baseline/README.md`](baseline/README.md). |
+| `nextcloud/` | The Nextcloud Service. |
+| `inventory/` | The Hosts, their Platform, and their hardware. |
+| `docs/` | Agent documentation. |
 
-Each Service has its own top-level directory. A Service depends on Baseline. Baseline never depends on a Service.
+Each Service has its own top-level directory. [`GLOSSARY-MAP.md`](GLOSSARY-MAP.md) gives the relations between Baseline and the Services.
 
 ## Prerequisites
 
-On the control node, install:
+On the Control Node, install:
 
 - [uv](https://docs.astral.sh/uv/). uv installs the Python version and the Ansible packages that `pyproject.toml` specifies.
 - [pre-commit](https://pre-commit.com/), to run the linters before each commit.
 - [Docker](https://docs.docker.com/engine/install/). The `lychee` pre-commit hook runs in a container to check the links in Markdown files.
 
-You also need an SSH key pair. `admin_user_ssh_public_key_path` in `inventory/group_vars/all.yml` sets the path of the public key. The private key has the same path without `.pub`.
+You also need an SSH key pair. `admin_user_ssh_public_key_path` in [`inventory/group_vars/all.yml`](inventory/group_vars/all.yml) sets the path of the public key. The private key has the same path without `.pub`.
 
-## Set up the control node
+## Set up the Control Node
 
 Run these commands from the repository root:
 
@@ -44,12 +44,12 @@ uv run ansible-playbook <playbook> --check --diff
 uv run ansible-playbook <playbook>
 ```
 
-Each Service and Baseline have a `README.md` with their playbook and the steps that apply to them only.
+Baseline and each Service have a `README.md` with their playbook and the steps that apply to them only. See [`baseline/README.md`](baseline/README.md).
 
 ## Hosts
 
-See `inventory/hosts.yml` and `inventory/host_vars/`.
+See [`inventory/hosts.yml`](inventory/hosts.yml) and `inventory/host_vars/`.
 
 ## Terms
 
-See `GLOSSARY-MAP.md`.
+See [`GLOSSARY-MAP.md`](GLOSSARY-MAP.md).

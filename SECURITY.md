@@ -29,5 +29,5 @@
 
 ### Integrity
 
-- **Never pipe a remote script into a shell** (for example `curl ... | sh`), on the control machine or on a Host.
+- **Never pipe a remote script into a shell** (for example `curl ... | sh`), on the Control Node or on a Host.
 - **Never disable integrity checks**, such as TLS verification, checksum verification, or signature verification. Do not use `validate_certs: false`, `--insecure`, `--no-check-certificate`, or `[trusted=yes]` in an apt source.

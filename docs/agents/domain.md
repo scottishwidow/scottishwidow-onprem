@@ -1,50 +1,41 @@
 # Domain Docs
 
-How the engineering skills should consume this repo's domain documentation when exploring the codebase.
+How the engineering skills use the domain documentation of this repository.
 
-## Before exploring, read these
+## Files to read first
 
-- **`GLOSSARY.md`** at the repo root, or
-- **`GLOSSARY-MAP.md`** at the repo root if it exists: it points at one `GLOSSARY.md` per context. Read each one relevant to the topic.
-- **`docs/adr/`**: read ADRs that touch the area you're about to work in. In multi-context repos, also check `<context>/docs/adr/` (for example, `nextcloud/docs/adr/`) for context-scoped decisions.
+Read these files before you explore the code:
 
-If any of these files don't exist, **proceed silently**. Don't flag their absence; don't suggest creating them upfront. The `/domain-modeling` skill (reached via `/grill-with-docs` and `/improve-codebase-architecture`) creates them lazily when terms or decisions actually get resolved.
+- [`GLOSSARY-MAP.md`](../../GLOSSARY-MAP.md). It points to one `GLOSSARY.md` for each context. Read each glossary that applies to the topic.
+- The ADRs in `docs/adr/`. They record decisions that apply to more than one context.
+- The ADRs in `<context>/docs/adr/`, for example `nextcloud/docs/adr/`. They record decisions that apply to one context.
+
+Some of these directories do not exist yet. If a file or directory does not exist, continue. Do not report that it is missing. Do not suggest that you create it. The `/domain-modeling` skill creates these files when a term or a decision is resolved. The `/grill-with-docs` and `/improve-codebase-architecture` skills call it.
 
 ## File structure
-
-Single-context repo (most repos):
-
-```text
-/
-├── GLOSSARY.md
-├── docs/adr/
-│   ├── 0001-event-sourced-orders.md
-│   └── 0002-postgres-for-write-model.md
-└── src/
-```
-
-Multi-context repo (presence of `GLOSSARY-MAP.md` at the root). This repo uses this layout:
 
 ```text
 /
 ├── GLOSSARY-MAP.md
-├── docs/adr/                          ← system-wide decisions
-├── baseline/
-│   ├── GLOSSARY.md
-│   └── docs/adr/                      ← context-specific decisions
-└── nextcloud/
+├── docs/adr/              ← decisions for more than one context
+└── <context>/
     ├── GLOSSARY.md
-    └── docs/adr/
+    └── docs/adr/          ← decisions for one context
 ```
 
-## Use the glossary's vocabulary
+[`DOCUMENTATION.md`](../../DOCUMENTATION.md) gives the home of each kind of fact.
 
-When your output names a domain concept (in an issue title, a refactor proposal, a hypothesis, a test name), use the term as defined in `GLOSSARY.md`. Don't drift to synonyms the glossary explicitly avoids.
+## Use the glossary terms
 
-If the concept you need isn't in the glossary yet, that's a signal: either you're inventing language the project doesn't use (reconsider) or there's a real gap (note it for `/domain-modeling`).
+When your output names a domain concept, use the term from the glossary. This applies to issue titles, refactor proposals, hypotheses, and test names. Do not use a word that the glossary lists under `_Avoid_`.
 
-## Flag ADR conflicts
+If the glossary has no term for the concept, do one of these:
 
-If your output contradicts an existing ADR, surface it explicitly rather than silently overriding:
+- Use the words that the project already uses.
+- Write down the gap for `/domain-modeling`.
 
-> _Contradicts ADR-0007 (event-sourced orders), but worth reopening because…_
+## Report ADR conflicts
+
+If your output contradicts an ADR, say so clearly. Do not override the ADR silently. Example:
+
+> _Contradicts ADR-0002 (rootless Podman with Quadlet), but it is necessary to open it again because..._

@@ -1,6 +1,6 @@
 # Baseline
 
-Configuration that every Host gets, independent of the Services it runs.
+Terms that apply to every Host and every Service.
 
 ## Language
 
@@ -17,12 +17,20 @@ One application that runs on one or more Hosts, with its own context directory.
 _Avoid_: App, workload, stack
 
 **Admin User**:
-The one human operator account on a Host. It logs in with an SSH key and has full sudo access. Automation connects as this account too.
+The one account on a Host for a human user. It logs in with an SSH key and has full sudo access. Automation connects as this account too.
 _Avoid_: Root, ansible user, service account
 
 **Platform**:
-The operating system family and release that a Host runs, for example Ubuntu Server 26.04 LTS. Each Host has exactly one Platform.
+The operating system family and release that a Host runs. Each Host has exactly one Platform.
 _Avoid_: Distro, flavour, OS image
+
+**Platform Group**:
+The inventory group that holds all Hosts of one Platform. The variables of the group set the Platform of each Host in it.
+_Avoid_: OS group, distro group
+
+**Control Node**:
+The machine that runs Ansible and holds the private SSH key of the Admin User. It is not a Host.
+_Avoid_: Control machine, workstation, laptop
 
 **System Disk**:
 The disk on a Host that holds the operating system.

@@ -2,8 +2,8 @@
 
 ## Contexts
 
-- [Baseline](./baseline/GLOSSARY.md): configuration that every Host gets
-- [Nextcloud](./nextcloud/GLOSSARY.md): deployment and operation of the Nextcloud Service
+- [Baseline](./baseline/GLOSSARY.md)
+- [Nextcloud](./nextcloud/GLOSSARY.md)
 
 ## Relationships
 

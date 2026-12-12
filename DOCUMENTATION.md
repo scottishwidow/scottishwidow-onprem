@@ -17,7 +17,7 @@ Rules that an agent **must** obey when it writes or changes documentation in thi
 
 | Fact | Home |
 | --- | --- |
-| Layout, prerequisites, control node setup, and the rules for all Ansible runs | `README.md` at the repository root |
+| Layout, prerequisites, Control Node setup, and the rules for all Ansible runs | `README.md` at the repository root |
 | The contexts and the relations between contexts | `GLOSSARY-MAP.md` |
 | The terms of one context, with their `_Avoid_` lists | `GLOSSARY.md` of that context |
 | The playbook of Baseline or of one Service, its prerequisites, and how to run it | `README.md` of that context |
@@ -42,7 +42,7 @@ The code is the source of truth. A document that copies a value from the code go
 
 ## Terms
 
-- Use the terms in the glossaries with their capital letters: Host, Platform, Admin User, Service.
+- Use the terms in the glossaries with their capital letters, for example Host, Platform, Admin User and Service.
 - Give each word one meaning in the repository. Before you use a word in a new meaning, search the glossaries for it.
 - Ask the user before you add a term to a glossary.
 
@@ -60,7 +60,7 @@ The code is the source of truth. A document that copies a value from the code go
 - Name the directory where the commands start. Ansible commands start at the repository root, because `ansible.cfg` sets paths relative to the root.
 - Put `uv run` before each Ansible command.
 - Show the `--check --diff` run before the run that changes a Host.
-- Use placeholders in angle brackets, for example `<host>`, for values that the operator supplies.
+- Use placeholders in angle brackets, for example `<host>`, for values that the user supplies.
 
 ## ADRs
 

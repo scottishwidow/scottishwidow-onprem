@@ -1,17 +1,23 @@
 # Baseline
 
-Configuration that every Host gets: initial setup, packages, and hardening.
+How to apply the [Baseline](GLOSSARY.md) to a Host.
 
-The playbook is `baseline/ansible/site.yml`. It stops on a Host that is not in a supported Platform group. The `baseline_supported_platforms` list in the playbook gives the supported Platforms.
+| Item | Location | Purpose |
+| --- | --- | --- |
+| Playbook | [`baseline/ansible/site.yml`](ansible/site.yml) | Applies the Baseline. It stops on a Host that is not in a supported Platform Group. |
+| `baseline_supported_platforms` | [`baseline/ansible/site.yml`](ansible/site.yml) | The supported Platforms. |
+| `admin_user_name` | [`inventory/group_vars/all.yml`](../inventory/group_vars/all.yml) | The name of the Admin User. |
+| `admin_user_ssh_public_key_path` | [`inventory/group_vars/all.yml`](../inventory/group_vars/all.yml) | The path of the public SSH key of the Admin User. |
+| Platform Groups | [`inventory/hosts.yml`](../inventory/hosts.yml) | The Platform of each Host. |
 
 ## Prerequisites
 
 Do the [prerequisites in the root README](../README.md#prerequisites) first. Then, for each Host:
 
 1. Install a supported Platform on the Host.
-2. Create the Admin User during the installation. `admin_user_name` in `inventory/group_vars/all.yml` sets the name. The Admin User must have sudo access.
-3. Add the Host to the correct Platform group in `inventory/hosts.yml`.
-4. Make sure that the Host name in the inventory resolves from the control node, through DNS or an entry in `~/.ssh/config`.
+2. Create the Admin User during the installation. Use the name in `admin_user_name`. The Admin User must have sudo access.
+3. Add the Host to the correct Platform Group in `inventory/hosts.yml`.
+4. Make sure that the Host name in the inventory resolves from the Control Node, through DNS or an entry in `~/.ssh/config`.
 5. Copy the public key to the Host and accept the Host key:
 
    ```sh
